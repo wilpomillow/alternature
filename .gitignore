@@ -1,0 +1,94 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors/IDE
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+.vs/
+
+# Dependencies & package managers
+/node_modules
+/.pnp
+.pnp.*
+# Yarn Berry
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# Logs & debug
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+.eslintcache
+.stylelintcache
+
+# Testing
+/coverage
+playwright-report/
+test-results/
+cypress/videos/
+cypress/screenshots/
+
+# Next.js / build output
+/.next/
+.out/
+out/
+dist/
+.turbo/
+.vercel/
+
+# Production build (if used)
+/build
+
+# TypeScript
+*.tsbuildinfo
+# We recommend tracking this file; do NOT ignore it:
+#! next-env.d.ts
+
+# Env files (keep example tracked)
+.env*
+!/.env.example
+.env.local
+.env.*.local
+
+# Static site generators / content
+.velite/
+
+# Storybook (optional)
+storybook-static/
+
+# Terraform (infra)
+.terraform/
+*.tfstate
+*.tfstate.*
+.terraform.tfstate.lock.info
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+*.tfvars
+*.tfvars.json
+# Keep the provider lockfile:
+#! .terraform.lock.hcl
+
+# Misc caches
+.parcel-cache/
+.tmp/
+temp/
+
+# Keys & certs
+*.pem
+
+# Working files
+public/images/
+public/original_images
