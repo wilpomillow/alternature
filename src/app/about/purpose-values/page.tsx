@@ -51,11 +51,11 @@ export default function PurposeValuesPage() {
   <div className="max-w-3xl mx-auto text-gray-800">
     <h2 className="text-xl font-semibold">Our Purpose</h2>
     <blockquote className="max-w-3xl text-center text-gray-700">
-      <p className="text-xl md:text-2xl italic drop-shadow-md leading-snug">
-        <br />
-        "Turn good intentions into{" "}
-        <span className="text-green-600">everyday action</span>.”
-      </p>
+     <p className="text-xl md:text-2xl italic drop-shadow-md leading-snug">
+      <br />
+      &ldquo;Turn good intentions into{" "}
+      <span className="text-green-600">everyday action</span>.&rdquo;
+    </p>
       <footer className="mt-3 text-sm opacity-90 text-gray-600">— alternature Purpose Statement</footer>
     </blockquote>
     <p className="mt-2 leading-relaxed">

@@ -65,7 +65,7 @@ export default function SearchResultsClient({ docs }: Props) {
       }
     }, RESULTS_DEBOUNCE_MS)
     return () => clearTimeout(id)
-  }, [inputValue, router, setQuery])
+}, [inputValue, router, setQuery])
 
   const rawResults = useMemo(() => {
     if (!ready) return []

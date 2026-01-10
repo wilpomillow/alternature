@@ -54,8 +54,8 @@ export default function AboutPage() {
           <blockquote className="max-w-3xl text-center text-gray-700">
             <p className="text-xl md:text-2xl italic drop-shadow-md leading-snug">
               <br />
-              "Turn good intentions into{' '}
-              <span className="text-green-600">everyday action</span>.”
+              &ldquo;Turn good intentions into{' '}
+              <span className="text-green-600">everyday action</span>.&rdquo;
             </p>
             <footer className="mt-3 text-sm opacity-90 text-gray-600">— alternature Purpose Statement</footer>
           </blockquote>
