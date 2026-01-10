@@ -19,7 +19,7 @@ export default function EcoScoreExplainer({ compact = false }: Props) {
       <div className="max-w-5xl mx-auto text-center">
         <h2 className="text-2xl font-bold text-gray-600 flex items-center justify-center gap-2">
           <Gauge className="w-6 h-6 text-green-600" aria-hidden />
-          What is AlterNature&apos;s eco-score?
+          What is alternature&apos;s eco-score?
         </h2>
 
         <p className={compact ? "mt-2 text-gray-700" : "mt-4 text-gray-700 leading-relaxed"}>

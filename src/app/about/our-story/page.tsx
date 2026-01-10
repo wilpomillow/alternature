@@ -9,17 +9,15 @@ export const dynamic = 'force-static'
 export const revalidate = 60 * 60 * 24
 
 export const metadata: Metadata = {
-  title: 'Our Story — AlterNature',
-  description: 'Why we started AlterNature and how we help you swap to greener everyday products.',
+  title: 'Our Story — alternature',
+  description: 'Why we started alternature and how we help you swap to greener everyday products.',
 }
 
 export default function OurStoryPage() {
   return (
     <main className="min-h-screen bg-white flex flex-col font-mohave">
-      {/* Header / search */}
       <SearchBarStandalone />
 
-      {/* Hero image with quote */}
       <section className="relative">
         <div className="relative w-full h-72 md:h-80">
           <Image
@@ -49,23 +47,21 @@ export default function OurStoryPage() {
         </div>
       </section>
 
-      {/* Our beginnings */}
       <section className="px-4 py-8 md:py-10">
         <div className="max-w-3xl mx-auto text-gray-800">
           <h2 className="text-xl font-semibold">Our Beginnings</h2>
           <p className="mt-2 leading-relaxed">
             We turn intent into action by pairing transparent impact data with joyful design and affordable, 
             verified alternatives so greener choices are obvious, convenient, and within reach.
-            In 2025, AlterNature was established by Wilpo Millow as a way to empower environmentally conscious
+            In 2025, alternature was established by Wilpo Millow as a way to empower environmentally conscious
             consumers to live more sustainably. <br/><br/>
-            Using simple referral technology for convient lifestyle hacks and solutions, AlterNature is set up to 
+            Using simple referral technology for convient lifestyle hacks and solutions, alternature is set up to 
             find you ideas on helpful habits and products that are not going to cost the planet. Keeping things 
             as simple and grounded as possible. 
           </p>
         </div>
       </section>
 
-      {/* Founder */}
       <section className="px-4 py-8 md:py-10">
         <div className="max-w-3xl mx-auto text-gray-800">
           <h2 className="text-xl font-semibold">Our Founder: Wilpo Millow</h2>
@@ -84,14 +80,12 @@ export default function OurStoryPage() {
         </div>
       </section>
 
-      {/* Core Principles */}
       <section className="px-4 py-10 md:py-14">
         <div className="max-w-5xl mx-auto">
           <h2 className="text-xl font-semibold text-center text-gray-900">Our Core Principles</h2>
           <p className="mt-2 text-center text-gray-600">What guides every choice we make.</p>
 
           <ul className="mt-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-6">
-            {/* Great */}
             <li className="rounded-2xl border border-gray-200 bg-white/80 p-5 shadow-sm hover:shadow-md transition">
               <div className="flex flex-col items-center text-center gap-3">
                 <div className="rounded-full bg-emerald-50 p-3 ring-1 ring-emerald-100">
@@ -102,7 +96,6 @@ export default function OurStoryPage() {
               </div>
             </li>
 
-            {/* Green */}
             <li className="rounded-2xl border border-gray-200 bg-white/80 p-5 shadow-sm hover:shadow-md transition">
               <div className="flex flex-col items-center text-center gap-3">
                 <div className="rounded-full bg-emerald-50 p-3 ring-1 ring-emerald-100">
@@ -113,7 +106,6 @@ export default function OurStoryPage() {
               </div>
             </li>
 
-            {/* Growth */}
             <li className="rounded-2xl border border-gray-200 bg-white/80 p-5 shadow-sm hover:shadow-md transition">
               <div className="flex flex-col items-center text-center gap-3">
                 <div className="rounded-full bg-emerald-50 p-3 ring-1 ring-emerald-100">
@@ -124,7 +116,6 @@ export default function OurStoryPage() {
               </div>
             </li>
 
-            {/* Gentle */}
             <li className="rounded-2xl border border-gray-200 bg-white/80 p-5 shadow-sm hover:shadow-md transition">
               <div className="flex flex-col items-center text-center gap-3">
                 <div className="rounded-full bg-emerald-50 p-3 ring-1 ring-emerald-100">
@@ -135,7 +126,6 @@ export default function OurStoryPage() {
               </div>
             </li>
 
-            {/* Generous */}
             <li className="rounded-2xl border border-gray-200 bg-white/80 p-5 shadow-sm hover:shadow-md transition">
               <div className="flex flex-col items-center text-center gap-3">
                 <div className="rounded-full bg-emerald-50 p-3 ring-1 ring-emerald-100">
@@ -146,7 +136,6 @@ export default function OurStoryPage() {
               </div>
             </li>
 
-            {/* Guiding */}
             <li className="rounded-2xl border border-gray-200 bg-white/80 p-5 shadow-sm hover:shadow-md transition">
               <div className="flex flex-col items-center text-center gap-3">
                 <div className="rounded-full bg-emerald-50 p-3 ring-1 ring-emerald-100">
@@ -162,7 +151,6 @@ export default function OurStoryPage() {
         </div>
       </section>
 
-      {/* Footer */}
       <div className="-mt-4 md:-mt-6 lg:-mt-8">
         <Footer />
       </div>

@@ -43,7 +43,7 @@ export interface SKU {
 
   // retail / links
   retailers?: string[]
-  retailerLinks?: Record<string, string | null>
+  // retailerLinks?: Record<string, string | null>
   website?: string
 
   // lifecycle / impact

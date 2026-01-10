@@ -9,8 +9,8 @@ export const dynamic = 'force-static'
 export const revalidate = 60 * 60 * 24
 
 export const metadata: Metadata = {
-  title: 'Our Purpose and Values — AlterNature',
-  description: "AlterNature's purpose and how we operate to build a sustainable future.",
+  title: 'Our Purpose and Values — alternature',
+  description: "alternature's purpose and how we operate to build a sustainable future.",
 }
 
 export default function PurposeValuesPage() {
@@ -38,7 +38,6 @@ export default function PurposeValuesPage() {
             </p>
             <footer className="mt-3 text-m opacity-95 text-white">— Robert Swan</footer>
 
-            {/* Small, on-image blurb under the name */}
         <p className="mt-1 text-sm md:text-sm text-white/95 drop-shadow-sm px-2">
             Robert Swan, OBE, is a polar explorer and environmental philanthropist who founded the 2041 Foundation to protect Antarctica and promote renewable energy. He inspires global action by empowering leaders and communities to make sustainable choices for a healthier planet.
 
@@ -57,7 +56,7 @@ export default function PurposeValuesPage() {
         "Turn good intentions into{" "}
         <span className="text-green-600">everyday action</span>.”
       </p>
-      <footer className="mt-3 text-sm opacity-90 text-gray-600">— AlterNature Purpose Statement</footer>
+      <footer className="mt-3 text-sm opacity-90 text-gray-600">— alternature Purpose Statement</footer>
     </blockquote>
     <p className="mt-2 leading-relaxed">
       <br />
@@ -66,7 +65,7 @@ export default function PurposeValuesPage() {
       gap between what people want to do for the planet and what they actually
       can do in their daily lives. Most of us care about the environment, but
       complexity, cost, and confusion often get in the way of real change.
-      AlterNature removes these barriers by making sustainable options obvious,
+      alternature removes these barriers by making sustainable options obvious,
       convenient, and appealing—whether that’s finding an eco-friendly
       alternative to a household staple, switching to a greener brand, or
       adopting a small habit that cuts waste. It’s about translating climate
@@ -76,7 +75,7 @@ export default function PurposeValuesPage() {
       <br />
       This philosophy is rooted in the belief that lasting impact comes from
       millions of small, repeated actions—not a handful of grand gestures.
-      That’s why AlterNature blends transparent impact data with joyful, intuitive
+      That’s why alternature blends transparent impact data with joyful, intuitive
       design to make choosing better feel as natural as breathing. Every
       recommendation we make is verified, affordable, and grounded in reality,
       so you’re not just making a greener choice—you’re making it confidently,
@@ -86,17 +85,12 @@ export default function PurposeValuesPage() {
     </p>
   </div>
 </section>
-
-
-
-      {/* Core Principles — 5 columns with icon, name, description */}
       <section className="px-4 py-10 md:py-14">
         <div className="max-w-5xl mx-auto">
           <h2 className="text-xl font-semibold text-center text-gray-900">Our Core Principles</h2>
           <p className="mt-2 text-center text-gray-600">What guides every choice we make.</p>
 
 <ul className="mt-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
-            {/* Great */}
             <li className="rounded-2xl border border-gray-200 bg-white/80 p-5 shadow-sm hover:shadow-md transition">
               <div className="flex flex-col items-center text-center gap-3">
                 <div className="rounded-full bg-emerald-50 p-3 ring-1 ring-emerald-100">
@@ -109,7 +103,6 @@ export default function PurposeValuesPage() {
               </div>
             </li>
 
-            {/* Green */}
             <li className="rounded-2xl border border-gray-200 bg-white/80 p-5 shadow-sm hover:shadow-md transition">
               <div className="flex flex-col items-center text-center gap-3">
                 <div className="rounded-full bg-emerald-50 p-3 ring-1 ring-emerald-100">
@@ -122,7 +115,6 @@ export default function PurposeValuesPage() {
               </div>
             </li>
 
-            {/* Growth */}
             <li className="rounded-2xl border border-gray-200 bg-white/80 p-5 shadow-sm hover:shadow-md transition">
               <div className="flex flex-col items-center text-center gap-3">
                 <div className="rounded-full bg-emerald-50 p-3 ring-1 ring-emerald-100">
@@ -135,7 +127,6 @@ export default function PurposeValuesPage() {
               </div>
             </li>
 
-            {/* Gentle */}
             <li className="rounded-2xl border border-gray-200 bg-white/80 p-5 shadow-sm hover:shadow-md transition">
               <div className="flex flex-col items-center text-center gap-3">
                 <div className="rounded-full bg-emerald-50 p-3 ring-1 ring-emerald-100">
@@ -148,7 +139,6 @@ export default function PurposeValuesPage() {
               </div>
             </li>
 
-            {/* Generous */}
             <li className="rounded-2xl border border-gray-200 bg-white/80 p-5 shadow-sm hover:shadow-md transition">
               <div className="flex flex-col items-center text-center gap-3">
                 <div className="rounded-full bg-emerald-50 p-3 ring-1 ring-emerald-100">
@@ -161,7 +151,6 @@ export default function PurposeValuesPage() {
               </div>
             </li>
 
-                        {/* Guiding */}
             <li className="rounded-2xl border border-gray-200 bg-white/80 p-5 shadow-sm hover:shadow-md transition">
               <div className="flex flex-col items-center text-center gap-3">
                 <div className="rounded-full bg-emerald-50 p-3 ring-1 ring-emerald-100">
@@ -178,7 +167,6 @@ export default function PurposeValuesPage() {
         </div>
       </section>
 
-      {/* Footer (no CTA changes) */}
       <div className="-mt-4 md:-mt-6 lg:-mt-8">
         <Footer />
       </div>

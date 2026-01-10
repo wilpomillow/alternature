@@ -6,16 +6,15 @@ import { defineConfig, defineCollection, s } from "velite"
 
 const recommendations = defineCollection({
   name: "Recommendation",
-  // Resolved under contentDir below → content/recommendations/*.mdx
   pattern: "recommendations/*.mdx",
 
   schema: s.object({
     // Core
-    id: s.number().optional(),                  // optional if you don't always set it
-    slug: s.string().optional(),                // filename-derived if omitted
+    id: s.number().optional(),                 
+    slug: s.string().optional(),               
     name: s.string(),
     shortDescription: s.string().optional(),
-    image: s.string().optional(),               // e.g. /products/bamboo-toothbrush.jpg
+    image: s.string().optional(),              
     ecoScore: s.number().min(0).max(100).optional(),
 
     // Text sections
@@ -26,10 +25,9 @@ const recommendations = defineCollection({
 
     // Arrays (render as pill lists / bullets)
     tags: s.array(s.string()).optional(),
-    retailers: s.array(s.string()).optional(),
     certifications: s.array(s.string()).optional(),
 
-    // Guidance sections
+    // Guidance sectionsretailerLinks
     beforeYouSwitch: s.array(s.string()).optional(),
     pros: s.array(s.string()).optional(),
     cons: s.array(s.string()).optional(),
@@ -44,9 +42,12 @@ const recommendations = defineCollection({
     seoTitle: s.string().optional(),
     seoDescription: s.string().optional(),
     countryOfOrigin: s.string().optional(),
-    difficultyLevel: s.string().optional(),       // e.g. "beginner"
-    lifespanMonths: s.number().optional(),
-    website: s.string().optional(),               // external URL (brand/product)
+    difficultyLevel: s.string().optional(),      
+    lifespanMonths: s
+      .union([s.number(), s.string()])
+      .transform((v) => String(v))
+      .optional(),
+    website: s.string().optional(),              
     date: s.date().optional(),
     skuId: s.string().optional(),
 
@@ -54,14 +55,13 @@ const recommendations = defineCollection({
     specs: s
       .object({
         material: s.string().optional(),
-        bristles: s.string().optional(),         // used for some personal care items
+        bristles: s.string().optional(),         
         packaging: s.string().optional(),
       })
       .optional(),
 
     impact: s
       .object({
-        // Declare the metrics you plan to use; keep optional so schema is flexible
         plasticCasesAvoided_perYear: s.number().optional(),
         waterSaved_L: s.number().optional(),
         pesticidesAvoided_kg: s.number().optional(),
@@ -69,18 +69,27 @@ const recommendations = defineCollection({
       })
       .optional(),
 
-    // Optional map of retailer → URL (if you plan to deep-link)
-    retailerLinks: s.record(s.string(), s.string()).optional(),
+    alterNatureRecommendation: s
+  .object({
+    suppliers: s.array(
+      s.object({
+        name: s.string(),
+        url: s.string(),
+        imageUrl: s.string().optional(),
+      })
+    ).default([]),
+  })
+  .optional(),
+
+
   }),
 
-  // Expose compiled MDX body as `body`
   fields: {
     mdx: true,
   },
 })
 
 export default defineConfig({
-  contentDir: "content",
   collections: { recommendations },
   mdx: {
     remarkPlugins: [],

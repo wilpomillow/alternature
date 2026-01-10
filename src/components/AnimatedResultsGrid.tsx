@@ -7,24 +7,23 @@ import { LazyMotion, domMax, m, AnimatePresence } from 'framer-motion'
 import type { SKU } from '@/types'
 import FavouriteHeart from '@/components/FavouriteHeart'
 
-type Props = { skus: SKU[] }
+type Props = { skus: SKU[]; flashKey?: number }
 
 const containerVariants = {
   animate: { transition: { staggerChildren: 0.015 } },
 }
 
 const itemVariants = {
-  initial: { opacity: 0, y: 6 },
-  animate: { opacity: 1, y: 0 },
-  exit: { opacity: 0, y: 6 },
+  initial: { opacity: 0, y: 10, scale: 0.985 },
+  animate: { opacity: 1, y: 0, scale: 1 },
+  exit: { opacity: 0, y: 10, scale: 0.985 },
 }
 
-export default function AnimatedResultsGrid({ skus = [] }: Props) {
-  const items = (Array.isArray(skus) ? skus : []).filter(Boolean)
+export default function AnimatedResultsGrid({ skus, flashKey = 0 }: Props) {
+  const items = Array.isArray(skus) ? skus.filter(Boolean) : []
 
   return (
     <LazyMotion features={domMax}>
-      {/* ✅ Robust “grid” via flex-wrap (no overlaps; responsive columns) */}
       <m.div
         variants={containerVariants}
         initial={false}
@@ -33,8 +32,8 @@ export default function AnimatedResultsGrid({ skus = [] }: Props) {
       >
         <AnimatePresence initial={false} mode="popLayout">
           {items.map((sku) => {
-            const key = String(sku.slug ?? sku.id)
-            const href = sku.slug ? `/recommendations/${sku.slug}` : '#'
+            const key = String((sku as any).slug ?? sku.id)
+            const href = (sku as any).slug ? `/recommendations/${(sku as any).slug}` : '#'
             const desc = (sku as any).shortDescription ?? (sku.description ?? '')
 
             return (
@@ -45,91 +44,67 @@ export default function AnimatedResultsGrid({ skus = [] }: Props) {
                 animate="animate"
                 exit="exit"
                 transition={{ type: 'spring', stiffness: 220, damping: 65, mass: 1.0 }}
-                /* ⬇️ Full width on mobile; fixed 286px from sm: up; never overlaps */
-                className="group relative w-full sm:w-[286px] basis-full sm:basis-[286px] max-w-full sm:max-w-[286px] rounded-xl overflow-hidden border border-gray-100 bg-white shadow-sm hover:shadow-md"
+                className="group relative w-full sm:w-[286px] aspect-[5/6] overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm hover:shadow-md"
               >
-                {/* Full-card link overlay */}
-                <Link
-                  href={href}
-                  className="absolute inset-0 z-10"
-                  aria-label={`Open ${sku.name}`}
-                  prefetch
-                >
-                  <span className="sr-only">{sku.name}</span>
-                </Link>
+                <div
+                  key={flashKey}
+                  className="pointer-events-none absolute inset-0 z-20 opacity-0 flash-white"
+                  aria-hidden="true"
+                />
 
-                {/* ⭐ Favourite heart — top-left */}
+                <Link href={href} className="absolute inset-0 z-10" aria-label={`Open ${sku.name}`} />
+
                 <div className="absolute top-2 left-2 z-40">
-                  <FavouriteHeart id={sku.id as any} slug={(sku as any).slug ?? sku.name} />
+                  <FavouriteHeart id={(sku as any).id} slug={(sku as any).slug ?? sku.name} />
                 </div>
 
-                {/* ✅ Eco score — top-right, base 1.5x then +30% on hover */}
-                {typeof sku.ecoScore === 'number' && (
+                {typeof (sku as any).ecoScore === 'number' && (
                   <div
-                    className="
-                      absolute top-2 right-2 z-40 grid h-9 w-9 place-items-center rounded-full bg-green-600 shadow-md
-                      transform-gpu origin-top-right transition-transform duration-300 ease-out
-                      scale-150 group-hover:scale-[1.95]
-                    "
-                    aria-label={`Eco score ${sku.ecoScore}`}
+                    className="absolute top-2 right-2 z-40 grid h-9 w-9 place-items-center rounded-full bg-green-600 shadow-md transform-gpu origin-top-right transition-transform duration-300 ease-out scale-150 group-hover:scale-[1.95]"
+                    aria-label={`Eco score ${(sku as any).ecoScore}`}
                     role="img"
                   >
                     <span className="text-white font-mohave text-[12px] leading-none tabular-nums translate-y-[1px]">
-                      {sku.ecoScore}
+                      {(sku as any).ecoScore}
                     </span>
                   </div>
                 )}
 
-                {/* Fixed-height media area */}
-                <div className="relative w-full h-[192px] bg-gray-100">
-                  {sku.imageUrl ? (
-                    <Image
-                      src={sku.imageUrl}
-                      alt={sku.name}
-                      fill
-                      /* Full width on mobile; fixed track width on larger screens */
-                      sizes="(max-width: 640px) 100vw, 286px"
-                      className="object-cover"
-                      priority={false}
-                    />
+                <div className="absolute inset-0">
+                  <Image
+                    src={(sku as any).imageUrl || '/static/placeholder.jpg'}
+                    alt={sku.name}
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 640px) 100vw, 286px"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/25 to-black/10" />
+                </div>
+
+                <div className="absolute bottom-0 left-0 right-0 z-30 p-4">
+                  <h3 className="text-white font-mohave text-lg leading-tight line-clamp-2 drop-shadow-sm">
+                    {sku.name}
+                  </h3>
+                  {desc ? (
+                    <p className="mt-2 text-white/90 text-sm leading-snug line-clamp-3">{desc}</p>
                   ) : null}
-
-                  {/* Bottom gradient for legibility (behind text) */}
-                  <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-1/2 bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
-
-                  {/* Text overlay (above gradient) */}
-                  <div className="pointer-events-none absolute inset-x-0 bottom-0 z-30 p-3">
-                    <h3
-                      className="text-white text-sm font-medium leading-tight drop-shadow"
-                      style={{
-                        display: '-webkit-box',
-                        WebkitLineClamp: 2,
-                        WebkitBoxOrient: 'vertical',
-                        overflow: 'hidden',
-                      }}
-                    >
-                      {sku.name}
-                    </h3>
-                    {!!desc && (
-                      <p
-                        className="mt-1 text-white/90 text-[12px] leading-snug drop-shadow"
-                        style={{
-                          display: '-webkit-box',
-                          WebkitLineClamp: 2,
-                          WebkitBoxOrient: 'vertical',
-                          overflow: 'hidden',
-                        }}
-                      >
-                        {desc}
-                      </p>
-                    )}
-                  </div>
                 </div>
               </m.div>
             )
           })}
         </AnimatePresence>
       </m.div>
+
+      <style jsx global>{`
+        @keyframes flashWhite {
+          0% { opacity: 0; }
+          25% { opacity: 0.35; }
+          100% { opacity: 0; }
+        }
+        .flash-white {
+          animation: flashWhite 800ms ease-in-out both;
+        }
+      `}</style>
     </LazyMotion>
   )
 }

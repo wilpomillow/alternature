@@ -1,5 +1,5 @@
 # alternature
-AlterNature is your guide to greener swaps. Compare everyday products, see transparent eco scores and sourcing, and choose practical, affordable alternatives that cut waste and carbon.
+alternature is your guide to greener swaps. Compare everyday products, see transparent eco scores and sourcing, and choose practical, affordable alternatives that cut waste and carbon.
 
 ## Table of Contents
 - [Tech Stack](#tech-stack)
@@ -296,6 +296,6 @@ Code style: small, composable components; composition over configuration; add te
 
 ## License
 
-MIT © AlterNature
+MIT © alternature
 
 >Prefer a different license? Replace this section and add a LICENSE file at repo root.

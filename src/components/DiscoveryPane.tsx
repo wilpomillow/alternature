@@ -1,7 +1,7 @@
 // src/components/DiscoveryPane.tsx
 'use client'
 
-import { useMemo, useState, useEffect, useLayoutEffect, useRef } from 'react'
+import { useMemo, useState, useLayoutEffect, useRef, useEffect } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import SearchBar from '@/components/SearchBar'
@@ -10,7 +10,6 @@ import HeroBanner from '@/components/HeroBanner'
 import { useKnnSearch } from '@/hooks/useKnnSearch'
 import FavouriteHeart from '@/components/FavouriteHeart'
 
-/* ---------- helpers ---------- */
 function slugifyName(name?: string) {
   if (!name) return ''
   return name
@@ -37,14 +36,41 @@ type Doc = {
   text: string
 }
 
+function cyrb32(str: string) {
+  let h = 0x811c9dc5 ^ str.length
+  for (let i = 0; i < str.length; i++) {
+    h = Math.imul(h ^ str.charCodeAt(i), 0x5bd1e995)
+    h ^= h >>> 13
+  }
+  return (h >>> 0) & 0xffffffff
+}
+
+function mulberry32(seed: number) {
+  return function () {
+    let t = (seed += 0x6d2b79f5)
+    t = Math.imul(t ^ (t >>> 15), t | 1)
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61)
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
+  }
+}
+
+function shuffleDeterministic<T>(arr: T[], seed: number): T[] {
+  const out = arr.slice()
+  const rand = mulberry32(seed)
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(rand() * (i + 1))
+    ;[out[i], out[j]] = [out[j], out[i]]
+  }
+  return out
+}
+
 const mix = (a: number, b: number) => cyrb32(`${a}^${b}`)
 
 function CardImage({ name, explicitUrl }: { name: string; explicitUrl?: string }) {
   const slug = slugifyName(name)
-  const candidates = [`/products/${slug}.jpg`, ...(explicitUrl ? [explicitUrl] : [])]
+  const candidates = [...(explicitUrl ? [explicitUrl] : []), `/products/${slug}.jpg`, '/static/placeholder.jpg']
   const [idx, setIdx] = useState(0)
   const src = candidates[Math.min(idx, candidates.length - 1)]
-  if (!src) return <div className="h-48 w-full bg-gray-100" />
   return (
     <Image
       src={src}
@@ -61,11 +87,14 @@ function CardImage({ name, explicitUrl }: { name: string; explicitUrl?: string }
   )
 }
 
-function MiniCard({ sku }: { sku: SKU }) {
+function MiniCard({ sku, flashKey }: { sku: SKU; flashKey: number }) {
+  const why = (sku as any)?.why || (sku as any)?.shortDescription || (sku as any)?.description || ''
+
   return (
     <article className="group/card relative w-64 md:w-72 shrink-0 rounded-xl overflow-hidden border border-white/20 shadow-sm">
       <div className="relative h-48 w-full">
-        {/* Full-card link overlay (kept) */}
+        <div key={flashKey} className="pointer-events-none absolute inset-0 z-40 opacity-0 flash-white" aria-hidden="true" />
+
         {sku.slug && (
           <Link
             href={`/recommendations/${sku.slug}`}
@@ -77,25 +106,45 @@ function MiniCard({ sku }: { sku: SKU }) {
           </Link>
         )}
 
-        {/* Image */}
         <CardImage name={sku.name} explicitUrl={sku.imageUrl} />
 
-        {/* Overlays */}
-        <div className="absolute inset-0 z-0 bg-gradient-to-t from-black/70 via-black/25 to-transparent" />
-        <div className="absolute inset-0 z-0 bg-black/0 group-hover/card:bg-black/25 transition-colors duration-200" />
+        <div className="pointer-events-none absolute inset-0 z-0 bg-gradient-to-t from-black/70 via-black/25 to-transparent" />
+        <div className="pointer-events-none absolute inset-0 z-30 bg-black/0 group-hover/card:bg-black/45 transition-colors duration-200" />
 
-        {/* NEW: Favourite heart (top-right, above the Link overlay) */}
-        <div className="absolute top-2 left-2 z-30">
-          <FavouriteHeart
-            id={sku.id as any}                                       // number or string OK
-            slug={(sku as any).slug ?? slugifyName(sku.name)}        // ✅ slug-first fallback for stable key
-          />
+        {why && (
+          <div
+            className="
+              pointer-events-none absolute inset-0 z-50
+              flex items-center justify-center
+              bg-black/20 px-5
+              opacity-0 group-hover/card:opacity-100
+              transition-opacity duration-200
+            "
+          >
+            <p
+              className="
+                text-white font-mohave text-center text-sm md:text-base leading-snug drop-shadow
+                w-full max-w-[90%]
+                whitespace-pre-wrap
+                [word-break:normal] [overflow-wrap:normal] hyphens-none
+                text-balance [text-wrap:balance]
+                motion-safe:transform motion-safe:transition-transform motion-safe:duration-200 motion-safe:ease-out
+                scale-95 group-hover/card:scale-100
+                will-change-transform
+              "
+            >
+              {why}
+            </p>
+          </div>
+        )}
+
+        <div className="absolute top-2 left-2 z-50">
+          <FavouriteHeart id={sku.id as any} slug={(sku as any).slug ?? slugifyName(sku.name)} />
         </div>
 
-        {/* Eco score pill — shifted left so it doesn't overlap the heart */}
         {typeof sku.ecoScore !== 'undefined' && sku.ecoScore !== null && (
           <div
-            className="absolute top-2 right-2 z-10 h-8 aspect-square rounded-full bg-green-600 grid place-items-center shadow-md transform-gpu origin-top-right will-change-transform transition-transform duration-200 ease-out group-hover/card:scale-150 group-hover/card:translate-x-[-6%] group-hover/card:translate-y-[6%] md:group-hover/card:scale-[1.50]"
+            className="absolute top-2 right-2 z-50 h-8 aspect-square rounded-full bg-green-600 grid place-items-center shadow-md transform-gpu origin-top-right will-change-transform transition-transform duration-200 ease-out group-hover/card:scale-150 group-hover/card:translate-x-[-6%] group-hover/card:translate-y-[6%] md:group-hover/card:scale-[1.50]"
             aria-label={`Eco score ${sku.ecoScore}`}
             role="img"
           >
@@ -105,18 +154,14 @@ function MiniCard({ sku }: { sku: SKU }) {
           </div>
         )}
 
-        {/* Title */}
         <div className="absolute bottom-2 left-2 right-2 z-10">
-          <h3 className="font-mohave text-white text-base md:text-lg leading-tight line-clamp-2 drop-shadow">
-            {sku.name}
-          </h3>
+          <h3 className="font-mohave text-white text-base md:text-lg leading-tight line-clamp-2 drop-shadow">{sku.name}</h3>
         </div>
       </div>
     </article>
   )
 }
 
-/* ---------- Seamless marquee row ---------- */
 function MarqueeRow({
   children,
   durationSec = 26,
@@ -147,8 +192,14 @@ function MarqueeRow({
   }, [])
 
   const dir = reverse ? 'reverse' : 'normal'
-  const pause = () => { const el = trackRef.current; if (el) el.style.animationPlayState = 'paused' }
-  const resume = () => { const el = trackRef.current; if (el) el.style.animationPlayState = 'running' }
+  const pause = () => {
+    const el = trackRef.current
+    if (el) el.style.animationPlayState = 'paused'
+  }
+  const resume = () => {
+    const el = trackRef.current
+    if (el) el.style.animationPlayState = 'running'
+  }
 
   return (
     <div
@@ -195,8 +246,12 @@ function MarqueeRow({
 
       <style jsx>{`
         @keyframes marqueeVar {
-          0%   { transform: translate3d(0, 0, 0); }
-          100% { transform: translate3d(calc(-1 * var(--loopDist)), 0, 0); }
+          0% {
+            transform: translate3d(0, 0, 0);
+          }
+          100% {
+            transform: translate3d(calc(-1 * var(--loopDist)), 0, 0);
+          }
         }
         :global(.marquee-row:hover) [data-marquee-track] {
           animation-play-state: paused !important;
@@ -212,40 +267,11 @@ function MarqueeRow({
   )
 }
 
-/* ---------- hashing / RNG for deterministic shuffle ---------- */
-function cyrb32(str: string) {
-  let h = 0x811c9dc5 ^ str.length
-  for (let i = 0; i < str.length; i++) {
-    h = Math.imul(h ^ str.charCodeAt(i), 0x5bd1e995)
-    h ^= h >>> 13
-  }
-  return (h >>> 0) & 0xffffffff
-}
-function mulberry32(seed: number) {
-  return function () {
-    let t = (seed += 0x6d2b79f5)
-    t = Math.imul(t ^ (t >>> 15), t | 1)
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61)
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
-  }
-}
-function shuffleDeterministic<T>(arr: T[], seed: number): T[] {
-  const out = arr.slice()
-  const rand = mulberry32(seed)
-  for (let i = out.length - 1; i > 0; i--) {
-    const j = Math.floor(rand() * (i + 1))
-    ;[out[i], out[j]] = [out[j], out[i]]
-  }
-  return out
-}
-
-/* ---------- main ---------- */
 export default function DiscoveryPane({
   initialSkus,
   bgSrc = '/pexels-samandgos-709552.jpg',
   shuffleSeed = 0,
 }: DiscoveryPaneProps) {
-  // 1) Normalize + de-duplicate
   const safeAll = useMemo(() => {
     const list = (Array.isArray(initialSkus) ? initialSkus : []).filter(Boolean)
     const bySlug = new Map<string, SKU>()
@@ -256,7 +282,6 @@ export default function DiscoveryPane({
     return Array.from(bySlug.values())
   }, [initialSkus])
 
-  // 2) Docs for KNN
   const docs: Doc[] = useMemo(() => {
     const textOf = (s: SKU) =>
       [
@@ -289,22 +314,36 @@ export default function DiscoveryPane({
     })
   }, [safeAll])
 
-  // 3) KNN index
   const { ready, query, setQuery, search } = useKnnSearch(docs)
 
-  // 4) Filtered SKUs (KNN top 36 when query; ALL when empty)
+  const [flashKey, setFlashKey] = useState(0)
+  const flashTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const didMountFlashRef = useRef(false)
+
+  useEffect(() => {
+    if (!didMountFlashRef.current) {
+      didMountFlashRef.current = true
+      return
+    }
+    if (flashTimerRef.current) clearTimeout(flashTimerRef.current)
+    flashTimerRef.current = setTimeout(() => setFlashKey((k) => k + 1), 1000)
+    return () => {
+      if (flashTimerRef.current) clearTimeout(flashTimerRef.current)
+    }
+  }, [query])
+
   const filtered: SKU[] = useMemo(() => {
     if (!ready) return safeAll
-    const q = query.trim()
+    const q = (query ?? '').trim()
     if (!q) return safeAll
 
-    const hits = search(q, Math.min(36, safeAll.length))
-    const mapBySlug = new Map(safeAll.map((s) => [s.slug || slugifyName(s.name), s]))
+    const hits = (search(q, Math.min(28, safeAll.length)) as any[]) ?? []
+    const mapBySlug = new Map<string, SKU>(safeAll.map((s) => [s.slug || slugifyName(s.name), s]))
     const ordered: SKU[] = []
     const seen = new Set<string>()
 
     for (const h of hits) {
-      const sk = mapBySlug.get(h.slug)
+      const sk = mapBySlug.get(h?.slug)
       if (sk && !seen.has(sk.slug!)) {
         seen.add(sk.slug!)
         ordered.push(sk)
@@ -313,7 +352,6 @@ export default function DiscoveryPane({
     return ordered.length ? ordered : safeAll
   }, [ready, query, safeAll, search])
 
-  // 5) Split + deterministic shuffle
   const { oddItems, evenItems } = useMemo(() => {
     const odd: SKU[] = []
     const even: SKU[] = []
@@ -342,7 +380,6 @@ export default function DiscoveryPane({
     }
   }, [filtered, shuffleSeed])
 
-  // 6) Suggestions for SearchBar (homepage)
   const suggestDocs = useMemo(
     () =>
       docs.map((d) => ({
@@ -357,21 +394,16 @@ export default function DiscoveryPane({
 
   return (
     <>
-      {/* Sticky compact header — identical to search results page */}
       <SearchBar
-        density="compact"
-        value={query}
+        value={query ?? ''}
         onSearch={(q) => setQuery(q)}
         onChangeQuery={(q) => setQuery(q)}
         debounceMs={150}
         disabled={false}
         loading={!ready}
-        suggestDocs={suggestDocs}
       />
 
-      {/* Full-bleed background section under the header */}
-      <section className="relative w-full pt-6">
-        {/* Background (full width) */}
+      <section className="relative w-full">
         <div className="absolute inset-0 -z-10 pointer-events-none">
           <Image
             src={bgSrc}
@@ -384,14 +416,12 @@ export default function DiscoveryPane({
           <div className="absolute inset-0 bg-white/70 dark:bg-black/40" />
         </div>
 
-        {/* 🔥 FULL-BLEED HERO — no horizontal padding or max width */}
         <HeroBanner />
 
-        {/* 🔥 FULL-BLEED MARQUEES — no horizontal padding or max width */}
         {oddItems.length > 0 && (
           <MarqueeRow className="pt-8 pb-4" reverse durationSec={300}>
             {oddItems.map((sku, i) => (
-              <MiniCard key={sku.slug || `${sku.id ?? 'odd'}-${i}`} sku={sku} />
+              <MiniCard key={sku.slug || `${sku.id ?? 'odd'}-${i}`} sku={sku} flashKey={flashKey} />
             ))}
           </MarqueeRow>
         )}
@@ -401,11 +431,29 @@ export default function DiscoveryPane({
         {evenItems.length > 0 && (
           <MarqueeRow className="pt-4 pb-8" durationSec={300}>
             {evenItems.map((sku, i) => (
-              <MiniCard key={sku.slug || `${sku.id ?? 'even'}-${i}`} sku={sku} />
+              <MiniCard key={sku.slug || `${sku.id ?? 'even'}-${i}`} sku={sku} flashKey={flashKey} />
             ))}
           </MarqueeRow>
         )}
       </section>
+
+      <style jsx global>{`
+        @keyframes flashWhite {
+          0% {
+            opacity: 0;
+          }
+          25% {
+            opacity: 0.35;
+          }
+          100% {
+            opacity: 0;
+          }
+        }
+        .flash-white {
+          background: white;
+          animation: flashWhite 800ms ease-in-out both;
+        }
+      `}</style>
     </>
   )
 }

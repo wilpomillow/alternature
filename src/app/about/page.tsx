@@ -9,8 +9,8 @@ export const dynamic = 'force-static'
 export const revalidate = 60 * 60 * 24
 
 export const metadata: Metadata = {
-  title: 'Our Purpose and Values — AlterNature',
-  description: "AlterNature's purpose and how we operate to build a sustainable future.",
+  title: 'Our Purpose and Values — alternature',
+  description: "alternature's purpose and how we operate to build a sustainable future.",
 }
 
 export default function AboutPage() {
@@ -18,7 +18,6 @@ export default function AboutPage() {
     <main className="min-h-screen bg-white flex flex-col font-mohave">
       <SearchBarStandalone />
 
-      {/* Hero */}
       <section className="relative">
         <div className="relative w-full h-72 md:h-80">
           <Image
@@ -49,7 +48,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* About copy */}
       <section className="px-4 py-8 md:py-10">
         <div className="max-w-3xl mx-auto text-gray-800">
           <h2 className="text-xl font-semibold">About Us</h2>
@@ -59,11 +57,11 @@ export default function AboutPage() {
               "Turn good intentions into{' '}
               <span className="text-green-600">everyday action</span>.”
             </p>
-            <footer className="mt-3 text-sm opacity-90 text-gray-600">— AlterNature Purpose Statement</footer>
+            <footer className="mt-3 text-sm opacity-90 text-gray-600">— alternature Purpose Statement</footer>
           </blockquote>
           <p className="mt-2 leading-relaxed">
             <br />
-            At AlterNature, we believe the future of our planet will be shaped by the choices we make
+            At alternature, we believe the future of our planet will be shaped by the choices we make
             today—and technology is the bridge that can carry us there. In a world overflowing with
             options, sustainable living too often feels complex, inconvenient, or out of reach. We’re
             here to change that. By harnessing the power of data, design, and simple digital tools, we
@@ -75,7 +73,7 @@ export default function AboutPage() {
             product, habit, and solution we recommend has been carefully vetted to balance environmental
             benefit with real-world practicality. This is where innovation meets intention—where smart
             algorithms, clear information, and intuitive design guide you toward lighter living without
-            the overwhelm. With AlterNature, sustainability isn’t a sacrifice; it’s an upgrade.
+            the overwhelm. With alternature, sustainability isn’t a sacrifice; it’s an upgrade.
             <br /><br />
             We exist for the dreamers who want to act, for the busy people who want to make a
             difference, and for the generations who deserve a thriving planet. In the intersection of
@@ -88,16 +86,14 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Take Action (icons) */}
         <section className="px-4 pb-10 md:pb-12">
         <div className="max-w-4xl mx-auto">
-            <h3 className="text-center text-xl font-semibold text-gray-900">Take action with AlterNature</h3>
+            <h3 className="text-center text-xl font-semibold text-gray-900">Take action with alternature</h3>
             <p className="mt-2 text-center text-sm text-gray-600">
             Simple ways to get involved today—every step counts.
             </p>
 
             <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-2 gap-4 md:gap-6">
-            {/* Sign up */}
             <div className="h-full flex items-start gap-4 p-4 rounded-xl bg-neutral-50 ring-1 ring-black/5 shadow-sm">
                 <div className="shrink-0 rounded-full p-3 bg-green-600/10 text-green-700 ring-1 ring-green-600/20">
                 <UserPlus className="h-6 w-6" aria-hidden />
@@ -110,7 +106,6 @@ export default function AboutPage() {
                 </div>
             </div>
 
-            {/* Suggestions */}
             <div className="h-full flex items-start gap-4 p-4 rounded-xl bg-neutral-50 ring-1 ring-black/5 shadow-sm">
                 <div className="shrink-0 rounded-full p-3 bg-green-600/10 text-green-700 ring-1 ring-green-600/20">
                 <Lightbulb className="h-6 w-6" aria-hidden />
@@ -123,7 +118,6 @@ export default function AboutPage() {
                 </div>
             </div>
 
-            {/* Support */}
             <div className="h-full flex items-start gap-4 p-4 rounded-xl bg-neutral-50 ring-1 ring-black/5 shadow-sm">
                 <div className="shrink-0 rounded-full p-3 bg-green-600/10 text-green-700 ring-1 ring-green-600/20">
                 <HandCoins className="h-6 w-6" aria-hidden />
@@ -136,7 +130,6 @@ export default function AboutPage() {
                 </div>
             </div>
 
-            {/* Save the planet */}
             <div className="h-full flex items-start gap-4 p-4 rounded-xl bg-neutral-50 ring-1 ring-black/5 shadow-sm">
                 <div className="shrink-0 rounded-full p-3 bg-green-600/10 text-green-700 ring-1 ring-green-600/20">
                 <Leaf className="h-6 w-6" aria-hidden />
@@ -152,7 +145,6 @@ export default function AboutPage() {
         </div>
         </section>
 
-      {/* Footer */}
       <div className="-mt-4 md:-mt-6 lg:-mt-8">
         <Footer />
       </div>

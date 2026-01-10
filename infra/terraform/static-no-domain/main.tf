@@ -22,7 +22,7 @@ variable "project_tags" {
   description = "Common tags"
   type        = map(string)
   default = {
-    Project = "AlterNature"
+    Project = "alternature"
     Env     = "prod"
   }
 }

@@ -38,7 +38,6 @@ export default function FavouritesClient({
 
   return (
     <section className="min-h-[60vh]">
-      {/* Grid */}
       <div className="mx-auto max-w-7xl px-4">
         {render === 'animated' ? (
           <AnimatedResultsGrid skus={chosen} />
@@ -47,7 +46,6 @@ export default function FavouritesClient({
         )}
       </div>
 
-      {/* Clear all — its own block, no overlap */}
       <div className="mx-auto max-w-7xl px-4">
         <div className="py-6 flex justify-center">
           <button

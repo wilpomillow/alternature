@@ -8,9 +8,9 @@ export const dynamic = "force-static"
 export const revalidate = 60 * 60 * 24
 
 export const metadata: Metadata = {
-  title: "Suggest a Brand — AlterNature",
+  title: "Suggest a Brand — alternature",
   description:
-    "Know a great eco-conscious brand we should feature? Suggest it to AlterNature and help others make greener swaps.",
+    "Know a great eco-conscious brand we should feature? Suggest it to alternature and help others make greener swaps.",
 }
 
 type PageProps = { searchParams?: { submitted?: string } }
@@ -20,10 +20,8 @@ export default function Page({ searchParams }: PageProps) {
 
   return (
     <main className="min-h-screen bg-white flex flex-col font-mohave">
-      {/* Header / search */}
       <SearchBarStandalone />
 
-      {/* Hero image with overlay */}
       <section className="relative">
         <div className="relative w-full h-72 md:h-80">
           <Image
@@ -52,7 +50,6 @@ export default function Page({ searchParams }: PageProps) {
           
       </section>
 
-      {/* Success banner */}
       {submitted && (
         <div className="mx-auto w-full max-w-3xl px-4">
           <div className="mt-6 rounded-xl bg-green-50 border border-green-200 p-4">
@@ -63,7 +60,6 @@ export default function Page({ searchParams }: PageProps) {
         </div>
       )}
 
-      {/* Form */}
       <section className="px-4 py-10">
         <div className="mx-auto w-full max-w-3xl">
           <div className="rounded-2xl border border-gray-200 shadow-sm p-5 md:p-7">
@@ -156,7 +152,7 @@ export default function Page({ searchParams }: PageProps) {
 
               <div className="flex items-start gap-3">
                 <input id="consent" name="consent" type="checkbox" className="mt-1 h-4 w-4 rounded border-gray-300 focus:ring-green-600" />
-                <label htmlFor="consent" className="text-sm text-gray-700">I’m happy for AlterNature to contact me about this suggestion.</label>
+                <label htmlFor="consent" className="text-sm text-gray-700">I’m happy for alternature to contact me about this suggestion.</label>
               </div>
 
               <div className="pt-2">

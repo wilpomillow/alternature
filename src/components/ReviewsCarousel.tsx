@@ -12,7 +12,7 @@ type Review = {
 
 const REVIEWS: Review[] = [
   {
-    quote: "AlterNature made it easy to find greener swaps for everyday items.",
+    quote: "alternature made it easy to find greener swaps for everyday items.",
     name: "Iris Kand",
     affiliation: "Sustainability Lead, HomeWorks",
   },
@@ -22,7 +22,7 @@ const REVIEWS: Review[] = [
     affiliation: "Community Volunteer",
   },
   {
-    quote: "We added AlterNature to our staff toolkit — fast wins for footprint reduction.",
+    quote: "We added alternature to our staff toolkit — fast wins for footprint reduction.",
     name: "Priya Kapoor",
     affiliation: "Ops Manager, CivicLab",
   },
@@ -55,7 +55,7 @@ export default function ReviewsCarousel() {
       <div className="max-w-5xl mx-auto px-4 font-mohave">
         <div className="flex items-center justify-between mb-4">
           <h2 className="text-2xl md:text-3xl font-bold text-gray-600">
-            What people say about AlterNature
+            What people say about alternature
           </h2>
 
           <div className="hidden sm:flex items-center gap-2">
@@ -138,11 +138,11 @@ export default function ReviewsCarousel() {
           background: transparent;
         }
         .reviews-scrollbar::-webkit-scrollbar-thumb {
-          background-color: #e5e7eb; /* gray-200 */
+          background-color: #e5e7eb;
         //   border-radius: 9999px;
         }
         .reviews-scrollbar::-webkit-scrollbar-thumb:hover {
-          background-color: #d1d5db; /* gray-300 on hover */
+          background-color: #d1d5db; 
         }
         .reviews-scrollbar {
           scrollbar-width: thin;

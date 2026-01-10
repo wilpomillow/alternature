@@ -22,7 +22,7 @@ const mohave = Mohave({
 });
 
 export const metadata: Metadata = {
-title: "Alternature | Small Swaps, Lasting Impact",
+title: "alternature | Small Swaps, Lasting Impact",
 description: "Discover greener product alternatives.",
 };
 

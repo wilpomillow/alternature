@@ -16,49 +16,49 @@ function toSKU(d: SearchDoc): SKU {
     id: d.slug,
     slug: d.slug,
     name: d.title,
-    imageUrl: d.image,
-    ecoScore: d.ecoScore,
-    description: d.preview,
-  }
+    description: d.preview ?? '',
+    imageUrl: d.image ?? null,
+    ecoScore: typeof d.ecoScore === 'number' ? d.ecoScore : undefined,
+  } as any
 }
 
-const RESULTS_DEBOUNCE_MS = 500 // 0.5s inactivity before refreshing results/URL
+const RESULTS_DEBOUNCE_MS = 150
 
 export default function SearchResultsClient({ docs }: Props) {
-  const router = useRouter()
   const params = useSearchParams()
-  const { ready, search, setQuery } = useKnnSearch(docs)
+  const initialQ = params?.get('q') ?? ''
+  const router = useRouter()
 
-  // Read initial ?q= once to seed local state
-  const initialQ = params.get('q') ?? ''
+  const { ready, query, setQuery, search } = useKnnSearch(docs)
+
   const [inputValue, setInputValue] = useState(initialQ)
-  const [debouncedValue, setDebouncedValue] = useState(initialQ)
 
-  // Track the last value we wrote to the URL so we don't loop
-  const lastUrlQRef = useRef(initialQ)
+  const [flashKey, setFlashKey] = useState(0)
+  const flashTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const didMountFlashRef = useRef(false)
 
-  // Initialize KNN & handle back/forward via popstate
+  useEffect(() => {
+    if (!didMountFlashRef.current) {
+      didMountFlashRef.current = true
+      return
+    }
+    if (flashTimerRef.current) clearTimeout(flashTimerRef.current)
+    flashTimerRef.current = setTimeout(() => setFlashKey((k) => k + 1), 1000)
+    return () => {
+      if (flashTimerRef.current) clearTimeout(flashTimerRef.current)
+    }
+  }, [inputValue])
+
   useEffect(() => {
     setQuery(initialQ)
+  }, [initialQ, setQuery])
 
-    const onPop = () => {
-      const urlQ = new URL(window.location.href).searchParams.get('q') ?? ''
-      lastUrlQRef.current = urlQ
-      setInputValue(urlQ)
-      setDebouncedValue(urlQ)
-      setQuery(urlQ)
-    }
-    window.addEventListener('popstate', onPop)
-    return () => window.removeEventListener('popstate', onPop)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [setQuery])
+  const [debouncedValue, setDebouncedValue] = useState(initialQ)
+  const lastUrlQRef = useRef(initialQ)
 
-  // Debounce: after user stops typing, update results & URL
   useEffect(() => {
     const id = setTimeout(() => {
       setDebouncedValue(inputValue)
-      setQuery(inputValue)
-
       if (lastUrlQRef.current !== inputValue) {
         lastUrlQRef.current = inputValue
         router.replace(`/search?q=${encodeURIComponent(inputValue)}`, { scroll: false })
@@ -67,56 +67,46 @@ export default function SearchResultsClient({ docs }: Props) {
     return () => clearTimeout(id)
   }, [inputValue, router, setQuery])
 
-  // Compute KNN strictly from debounced value (cosine desc)
   const rawResults = useMemo(() => {
     if (!ready) return []
-    return debouncedValue ? search(debouncedValue, 36) : []
+    return debouncedValue ? (search(debouncedValue, 36) as any[]) : []
   }, [ready, debouncedValue, search])
 
-  // De-dupe by slug, preserving KNN order
   const results = useMemo(() => {
     const m = new Map<string, typeof rawResults[number]>()
-    for (const r of rawResults) if (!m.has(r.slug)) m.set(r.slug, r)
-    return Array.from(m.values())
+    for (const r of rawResults) {
+      const k = String(r?.slug ?? r?.id ?? '')
+      if (k && !m.has(k)) m.set(k, r)
+    }
+    return Array.from(m.values()).map((d) => toSKU(d))
   }, [rawResults])
 
-  // Handlers: Enter/click submits immediately; typing only sets local state
-  const handleSearch = useCallback(
+  const onSearch = useCallback(
     (q: string) => {
-      const trimmed = q.trim()
-      if (!trimmed) return
-      setInputValue(trimmed)
-      setDebouncedValue(trimmed)
-      setQuery(trimmed)
-      lastUrlQRef.current = trimmed
-      router.push(`/search?q=${encodeURIComponent(trimmed)}`)
+      setInputValue(q)
+      setQuery(q)
     },
-    [router, setQuery]
+    [setQuery]
   )
 
-  const handleChangeQuery = useCallback((next: string) => {
-    setInputValue(next) // no URL writes here; debounce handles it
-  }, [])
-
   return (
-    <>
-      {/* Full-width header bar, same as main page */}
-      <SearchBar
-        value={inputValue}
-        onSearch={handleSearch}
-        onChangeQuery={handleChangeQuery}
-        debounceMs={150} // suggestions debounce; results are debounced at 500ms
-      />
-
-      {/* Page content in Mohave */}
-      <div className="max-w-7xl mx-auto px-4 py-6 space-y-6 font-mohave">
-        <p className="text-sm text-gray-600">
-          {inputValue ? `Top results for “${inputValue}”` : 'Type to search products and swaps'}
-        </p>
-
-        {/* Animated grid consumes KNN-ordered results */}
-        <AnimatedResultsGrid skus={results.map(toSKU)} />
+    <div className="w-full">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+        <SearchBar
+          density="compact"
+          value={inputValue}
+          onSearch={onSearch}
+          onChangeQuery={(q) => setInputValue(q)}
+          debounceMs={150}
+          disabled={false}
+          loading={!ready}
+          suggestDocs={docs as any}
+        />
       </div>
-    </>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <AnimatedResultsGrid skus={results} flashKey={flashKey} />
+      </div>
+    </div>
   )
 }

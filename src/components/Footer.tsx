@@ -40,10 +40,11 @@ export default function Footer() {
           fill
           priority
           className="object-cover pointer-events-none select-none transform-gpu scale-[1.1]"
-          style={{ filter: "contrast(0.2) brightness(1.5)" }}
+          style={{ filter: "contrast(0.2) brightness(1.6)" }}
         />
 
-        <div className="relative max-w-7xl mx-auto px-4 pt-0 pb-10">
+        <div className="relative max-w-7xl mx-auto px-4 pt-5 md:pt-3s pb-10">
+
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8 text-left text-sm text-gray-600 drop-shadow">
             <div>
               <h3 className="font-semibold mb-2">
@@ -90,9 +91,9 @@ export default function Footer() {
             </div>
 
             <div>
-              <h3 className="font-semibold mb-2">AlterNature</h3>
-              <p className="mb-2">
-                Here at AlterNature we find products and solutions that are better... better for you,
+              <h3 className="font-semibold mb-2">alternature</h3>
+              <p className="font-lite mb-2">
+                Here at alternature we find products and solutions that are better... better for you,
                 better for animals and better for the planet.
               </p>
 
@@ -147,16 +148,16 @@ export default function Footer() {
       </section>
 
       {/* Final footer base with paper overlay */}
-      <div className="relative w-full bg-green-600 text-xs text-gray-700 py-4 px-3 text-center space-y-1 overflow-hidden">
+      <div className="relative w-full bg-gray-100 text-xs text-gray-700 py-4 px-3 text-center space-y-1 overflow-hidden">
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-0 bg-[url('/pexels-834934396-20899958.jpg')] bg-repeat [background-size:420px] opacity-10"
+          className="pointer-events-none absolute inset-0 bg-[url('/pexels-834934396-20899958.jpg')] bg-repeat [background-size:420px] opacity-20"
         />
         <div className="relative">
-          <p className="font-semibold text-white">Copyright © AlterNature 2025</p>
-          <p className="font-semibold text-green-200">Privacy Policy | Terms & Conditions</p>
-          <p className="font-semibold text-green-200">
-            AlterNature acknowledges all Aboriginal and Torres Strait Islander peoples across the
+          <p className="font-semibold text-gray-500">Copyright © alternature 2025</p>
+          <p className="font-semibold text-gray-500">Privacy Policy | Terms & Conditions</p>
+          <p className="font-lite text-gray-400">
+            alternature acknowledges all Aboriginal and Torres Strait Islander peoples across the
             Country where we live and work. We pay our respects to their Elders and Leaders, past and
             present.<br />
             We recognise Aboriginal and Torres Strait Islander peoples unique and enduring connection

@@ -11,35 +11,30 @@ function mapDoc(doc: any): SKU {
   return {
     // Core
     id: typeof doc.id === "number" ? doc.id : undefined,
-    slug: doc.slug ?? doc?._meta?.slug, // fallback to filename-derived slug
+    slug: doc.slug ?? doc?._meta?.slug, 
     name: doc.name,
     shortDescription: doc.shortDescription,
-    imageUrl: doc.image, // normalize to imageUrl for components
+    imageUrl: doc.image, 
     ecoScore: doc.ecoScore,
 
-    // Text sections
     why: doc.why,
     howToUse: doc.howToUse,
     sustainability: doc.sustainability,
     priceNotes: doc.priceNotes,
 
-    // Arrays
     tags: toArray<string>(doc.tags),
     retailers: toArray<string>(doc.retailers),
     certifications: toArray<string>(doc.certifications),
 
-    // Guidance sections
     beforeYouSwitch: toArray<string>(doc.beforeYouSwitch),
     pros: toArray<string>(doc.pros),
     cons: toArray<string>(doc.cons),
     endOfLife: toArray<string>(doc.endOfLife),
     notSuitableIf: toArray<string>(doc.notSuitableIf),
 
-    // Cross-links / bundles
     alternatives: toArray<string>(doc.alternatives),
     bundleWith: toArray<string>(doc.bundleWith),
 
-    // Meta / SEO / misc
     seoTitle: doc.seoTitle,
     seoDescription: doc.seoDescription,
     countryOfOrigin: doc.countryOfOrigin,
@@ -47,33 +42,21 @@ function mapDoc(doc: any): SKU {
     lifespanMonths: doc.lifespanMonths,
     website: doc.website,
 
-    // Structured
     specs: doc.specs ?? {},
     impact: doc.impact ?? {},
 
-    // Map of Retailer → URL (optional)
-    retailerLinks: toRecord(doc.retailerLinks),
   } as SKU
 }
 
-/**
- * Return all mapped SKUs. Keep sync so you can call it directly in RSC.
- */
 export function getGreenAlternatives(): SKU[] {
   return (raw ?? []).map(mapDoc)
 }
 
-/**
- * Return a single SKU by slug (supports filename-derived slug fallback).
- */
 export function getRecommendationBySlug(slug: string): SKU | undefined {
   const doc = (raw ?? []).find((r: any) => (r.slug ?? r?._meta?.slug) === slug)
   return doc ? mapDoc(doc) : undefined
 }
 
-/**
- * Convenience: all slugs for static params (if you use generateStaticParams).
- */
 export function listRecommendationSlugs(): string[] {
   return (raw ?? [])
     .map((r: any) => r.slug ?? r?._meta?.slug)

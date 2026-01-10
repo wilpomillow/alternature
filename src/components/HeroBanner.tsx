@@ -1,35 +1,82 @@
 // src/components/HeroBanner.tsx
 "use client"
 
+import { useState } from "react"
 import Image from "next/image"
 
 export default function HeroBanner() {
+  const [showPanel, setShowPanel] = useState(false)
+
   return (
     <section className="relative w-full">
-      <div className="relative h-36 md:h-48 lg:h-56 xl:h-60">
+      <div className="relative h-48 md:h-64 lg:h-80 xl:h-96 overflow-hidden">
         <Image
-          src="/pexels-834934396-20899958.jpg"
+          src="/static/pexels-cottonbro-5858228.jpg"
           alt="Green lifestyle products backdrop"
           fill
           priority
           className="object-cover"
-          // subtle darkening for text contrast
-          style={{ filter: "contrast(0.50) brightness(1.2)" }}
+          style={{ filter: "brightness(1.2)" }} 
         />
-        <div className="absolute inset-0 bg-black/30" />
-        <div className="absolute inset-0 flex items-center justify-center px-4">
-          <h1 className="font-mohave text-center text-white drop-shadow-md md:drop-shadow-lg">
-            <span className="block text-[28px] leading-snug md:text-[36px] lg:text-[42px] font-bold">
-              Swap to {" "}
-              {/* <span className="text-green-800"> */}
-                sustainable choices
-                {/* </span> */}
+        <div
+  className="absolute inset-0"
+  style={{
+    background: `
+      linear-gradient(
+        90deg,
+        rgba(0,0,0,0.50) 0%,
+        rgba(0,0,0,0.40) 30%,
+        rgba(0,0,0,0.15) 60%,
+        rgba(0,0,0,0.05) 100%
+      ) 
+    `,
+  }}
+/>
+
+        <div className="font-mohave absolute bottom-4 left-4 md:bottom-6 md:left-6 max-w-lg text-left">
+          <p className="text-xs md:text-sm font-semibold tracking-wider text-gray-200 uppercase mb-2">
+            EVERY STEP COUNTS
+          </p>
+
+          <h1 className="font-mohave text-white drop-shadow-md md:drop-shadow-lg space-y-2 relative">
+            <span
+              className="inline-block text-[20px] leading-snug md:text-[26px] lg:text-[32px] font-bold border border-white hover:border-green-500 transition-colors duration-300 rounded-md px-3 py-1 bg-black/20 backdrop-blur-sm"
+              onMouseEnter={() => setShowPanel(true)}
+              onMouseLeave={() => setShowPanel(false)}
+              onFocus={() => setShowPanel(true)}
+              onBlur={() => setShowPanel(false)}
+            >
+              Swap to Sustainable Choices
             </span>
-            <span className="block mt-2 text-[18px] md:text-[22px] lg:text-[26px] font-medium">
-              making it simple and inspiring to reduce your footprint
-              without changing your lifestyle
+            <span className="block text-[12px] md:text-[14px] lg:text-[16px] font-medium text-gray-50">
+              Making it simple to reduce your footprint without changing your lifestyle
             </span>
           </h1>
+        </div>
+
+        <div
+          className={[
+            "absolute top-1/2 right-0 -translate-y-1/2",
+            "transition-transform duration-500 ease-out",
+            showPanel ? "translate-x-0" : "translate-x-full",
+            "bg-white/80 rounded-lg shadow-lg w-96 max-w-[90vw] p-5",
+            "font-mohave space-y-3",
+          ].join(" ")}
+          aria-hidden={!showPanel}
+        >
+          <p className="font-semibold text-base md:text-lg text-green-600">
+            Browse our catalogue of green alternatives
+          </p>
+          <p className="text-xs md:text-sm leading-relaxed text-gray-800 space-y-2">
+            <span className="block">
+              <span className="font-semibold block">Looking for something specific?</span>
+              <span className="block">Use our search bar</span>
+            </span>
+            <span className="block">
+              <span className="font-semibold block">Casual browsing?</span>
+              <span className="block">View our ever-updating catalogue straight from the front page</span>
+            </span>
+          </p>
         </div>
       </div>
     </section>
