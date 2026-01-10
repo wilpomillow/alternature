@@ -27,7 +27,7 @@ export interface SKU {
   specs?: {
     material?: string
     certifications?: string[] | string
-    [k: string]: any
+    [k: string]: unknown
   }
   certifications?: string[]
 
@@ -51,7 +51,7 @@ export interface SKU {
   impact?: {
     pesticidesAvoided_kg?: number
     waterSaved_L?: number
-    [k: string]: any
+    [k: string]: unknown
   }
 
   // misc

@@ -20,10 +20,22 @@ type alternatureSupplier = {
   imageUrl?: string
 }
 
-const asSupplierArray = (v: any): alternatureSupplier[] =>
+const asSupplierArray = (v: unknown): alternatureSupplier[] =>
   Array.isArray(v) ? v : []
 
-const asArray = <T,>(v: any): T[] => (Array.isArray(v) ? v : v ? [v] : [])
+const asArray = <T,>(v: unknown): T[] => (Array.isArray(v) ? v : v ? [v] : [])
+
+const isRecord = (v: unknown): v is Record<string, unknown> =>
+  typeof v === "object" && v !== null
+
+const getSlug = (v: unknown): string | undefined => {
+  if (!isRecord(v)) return undefined
+  const direct = v.slug
+  if (typeof direct === "string") return direct
+  const meta = v._meta
+  if (isRecord(meta) && typeof meta.slug === "string") return meta.slug
+  return undefined
+}
 
 const isLocal = (src?: string): src is string =>
   !!src && src.startsWith("/")
@@ -41,9 +53,7 @@ export async function generateMetadata(
   { params }: { params: Promise<Params> }
 ): Promise<Metadata> {
   const { slug } = await params
-  const raw: any | undefined = (recommendations ?? []).find(
-    (r: any) => r.slug === slug || r?._meta?.slug === slug
-  )
+  const raw: unknown | undefined = (recommendations ?? []).find((r: unknown) => getSlug(r) === slug)
   return {
     title:
       raw?.seoTitle ??
@@ -64,9 +74,7 @@ export default async function RecommendationPage(
   const reco: SKU | undefined = getRecommendationBySlug(slug)
   if (!reco) return notFound()
 
-  const raw: any | undefined = (recommendations ?? []).find(
-    (r: any) => (r.slug ?? r?._meta?.slug) === slug
-  )
+  const raw: unknown | undefined = (recommendations ?? []).find((r: unknown) => getSlug(r) === slug)
 
   const MDXBody = raw?.body
   const AlterNatureMDX = raw?.alterNatureRecommendation?.body
@@ -100,7 +108,7 @@ export default async function RecommendationPage(
   const endOfLife = asArray<string>(reco.endOfLife ?? raw?.endOfLife)
 
   const title = name ?? "Recommendation"
-  const stableSlug = (reco as any)?.slug ?? slug
+  const stableSlug = reco?.slug ?? slug
 
   const whyBullets =
     typeof why === "string"
@@ -184,7 +192,7 @@ export default async function RecommendationPage(
 
                   <div className="absolute top-2 left-2 z-20">
                     <FavouriteHeart
-                      id={id as any}
+                      id={id}
                       slug={stableSlug}
                       className="bg-black/40 hover:bg-black/50"
                     />

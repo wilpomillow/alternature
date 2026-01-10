@@ -19,7 +19,7 @@ function toSKU(d: SearchDoc): SKU {
     description: d.preview ?? '',
     imageUrl: d.image ?? null,
     ecoScore: typeof d.ecoScore === 'number' ? d.ecoScore : undefined,
-  } as any
+  } 
 }
 
 const RESULTS_DEBOUNCE_MS = 150
@@ -69,7 +69,7 @@ export default function SearchResultsClient({ docs }: Props) {
 
   const rawResults = useMemo(() => {
     if (!ready) return []
-    return debouncedValue ? (search(debouncedValue, 36) as any[]) : []
+    return debouncedValue ? (search(debouncedValue, 36) []) : []
   }, [ready, debouncedValue, search])
 
   const results = useMemo(() => {
@@ -100,7 +100,7 @@ export default function SearchResultsClient({ docs }: Props) {
           debounceMs={150}
           disabled={false}
           loading={!ready}
-          suggestDocs={docs as any}
+          suggestDocs={docs }
         />
       </div>
 

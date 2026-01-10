@@ -68,7 +68,8 @@ export default function RegisterPage() {
       })
 
       const text = await res.text()
-      let data: any = {}
+      type AuthResponse = { ok?: boolean; error?: string; redirectTo?: string }
+    let data: AuthResponse = {}
       try {
         data = text ? JSON.parse(text) : {}
       } catch {

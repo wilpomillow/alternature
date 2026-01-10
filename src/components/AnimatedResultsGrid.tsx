@@ -32,9 +32,9 @@ export default function AnimatedResultsGrid({ skus, flashKey = 0 }: Props) {
       >
         <AnimatePresence initial={false} mode="popLayout">
           {items.map((sku) => {
-            const key = String((sku as any).slug ?? sku.id)
-            const href = (sku as any).slug ? `/recommendations/${(sku as any).slug}` : '#'
-            const desc = (sku as any).shortDescription ?? (sku.description ?? '')
+            const key = String(sku.slug ?? sku.id)
+            const href = sku.slug ? `/recommendations/${sku.slug}` : '#'
+            const desc = sku.shortDescription ?? (sku.description ?? '')
 
             return (
               <m.div
@@ -55,24 +55,24 @@ export default function AnimatedResultsGrid({ skus, flashKey = 0 }: Props) {
                 <Link href={href} className="absolute inset-0 z-10" aria-label={`Open ${sku.name}`} />
 
                 <div className="absolute top-2 left-2 z-40">
-                  <FavouriteHeart id={(sku as any).id} slug={(sku as any).slug ?? sku.name} />
+                  <FavouriteHeart id={sku.id} slug={sku.slug ?? sku.name} />
                 </div>
 
-                {typeof (sku as any).ecoScore === 'number' && (
+                {typeof sku.ecoScore === 'number' && (
                   <div
                     className="absolute top-2 right-2 z-40 grid h-9 w-9 place-items-center rounded-full bg-green-600 shadow-md transform-gpu origin-top-right transition-transform duration-300 ease-out scale-150 group-hover:scale-[1.95]"
-                    aria-label={`Eco score ${(sku as any).ecoScore}`}
+                    aria-label={`Eco score ${sku.ecoScore}`}
                     role="img"
                   >
                     <span className="text-white font-mohave text-[12px] leading-none tabular-nums translate-y-[1px]">
-                      {(sku as any).ecoScore}
+                      {sku.ecoScore}
                     </span>
                   </div>
                 )}
 
                 <div className="absolute inset-0">
                   <Image
-                    src={(sku as any).imageUrl || '/static/placeholder.jpg'}
+                    src={sku.imageUrl || '/static/placeholder.jpg'}
                     alt={sku.name}
                     fill
                     className="object-cover"

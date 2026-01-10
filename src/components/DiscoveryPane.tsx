@@ -88,7 +88,7 @@ function CardImage({ name, explicitUrl }: { name: string; explicitUrl?: string }
 }
 
 function MiniCard({ sku, flashKey }: { sku: SKU; flashKey: number }) {
-  const why = (sku as any)?.why || (sku as any)?.shortDescription || (sku as any)?.description || ''
+  const why = (sku )?.why || (sku )?.shortDescription || (sku )?.description || ''
 
   return (
     <article className="group/card relative w-64 md:w-72 shrink-0 rounded-xl overflow-hidden border border-white/20 shadow-sm">
@@ -139,7 +139,7 @@ function MiniCard({ sku, flashKey }: { sku: SKU; flashKey: number }) {
         )}
 
         <div className="absolute top-2 left-2 z-50">
-          <FavouriteHeart id={sku.id as any} slug={(sku as any).slug ?? slugifyName(sku.name)} />
+          <FavouriteHeart id={sku.id } slug={sku.slug ?? slugifyName(sku.name)} />
         </div>
 
         {typeof sku.ecoScore !== 'undefined' && sku.ecoScore !== null && (
@@ -217,7 +217,7 @@ function MarqueeRow({
         data-marquee-track
         className="inline-flex whitespace-nowrap will-change-transform select-none"
         style={{
-          ['--loopDist' as any]: `${halfWidth}px`,
+          ['--loopDist']: `${halfWidth}px`,
           animation: halfWidth ? `marqueeVar ${durationSec}s linear infinite ${dir}` : 'none',
         }}
       >
@@ -286,16 +286,16 @@ export default function DiscoveryPane({
     const textOf = (s: SKU) =>
       [
         s.name,
-        (s as any).shortDescription,
+        (s ).shortDescription,
         s.description,
-        (s as any).why,
-        (s as any).howToUse,
-        (s as any).sustainability,
-        (s as any).beforeYouSwitch,
-        (s as any).endOfLife,
-        (s as any).priceNotes,
-        Array.isArray((s as any).tags) ? (s as any).tags.join(' ') : (s as any).tags,
-        typeof (s as any).specs === 'object' ? JSON.stringify((s as any).specs) : (s as any).specs,
+        (s ).why,
+        (s ).howToUse,
+        (s ).sustainability,
+        (s ).beforeYouSwitch,
+        (s ).endOfLife,
+        (s ).priceNotes,
+        Array.isArray((s ).tags) ? (s ).tags.join(' ') : (s ).tags,
+        typeof (s ).specs === 'object' ? JSON.stringify((s ).specs) : (s ).specs,
       ]
         .filter(Boolean)
         .join(' • ')
@@ -306,7 +306,7 @@ export default function DiscoveryPane({
         id: slug,
         slug,
         title: s.name,
-        preview: s.description || (s as any).shortDescription || (s as any).why || '',
+        preview: s.description || (s ).shortDescription || (s ).why || '',
         image: s.imageUrl,
         ecoScore: typeof s.ecoScore === 'number' ? s.ecoScore : undefined,
         text: textOf(s),
@@ -337,7 +337,7 @@ export default function DiscoveryPane({
     const q = (query ?? '').trim()
     if (!q) return safeAll
 
-    const hits = (search(q, Math.min(28, safeAll.length)) as any[]) ?? []
+    const hits = search(q, Math.min(28, safeAll.length)) ?? []
     const mapBySlug = new Map<string, SKU>(safeAll.map((s) => [s.slug || slugifyName(s.name), s]))
     const ordered: SKU[] = []
     const seen = new Set<string>()
@@ -357,7 +357,7 @@ export default function DiscoveryPane({
     const even: SKU[] = []
 
     filtered.forEach((sku, idx) => {
-      const raw = (sku as any)?.id
+      const raw = (sku )?.id
       let n: number | null = null
       if (typeof raw === 'number') n = raw
       else if (typeof raw === 'string') {
@@ -369,8 +369,8 @@ export default function DiscoveryPane({
       else odd.push(sku)
     })
 
-    const oddBase = cyrb32('odd|' + odd.map((s) => String((s as any)?.id ?? s.slug ?? s.name)).join('|'))
-    const evenBase = cyrb32('even|' + even.map((s) => String((s as any)?.id ?? s.slug ?? s.name)).join('|'))
+    const oddBase = cyrb32('odd|' + odd.map((s) => String((s )?.id ?? s.slug ?? s.name)).join('|'))
+    const evenBase = cyrb32('even|' + even.map((s) => String((s )?.id ?? s.slug ?? s.name)).join('|'))
     const oddSeed = mix(oddBase, shuffleSeed)
     const evenSeed = mix(evenBase, shuffleSeed)
 

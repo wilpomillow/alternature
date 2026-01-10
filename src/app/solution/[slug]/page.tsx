@@ -14,17 +14,17 @@ export const revalidate = 86400
 
 export async function generateStaticParams() {
   const skus = (await getGreenAlternatives()) ?? []
-  return skus.filter(Boolean).map((s: any) => ({ slug: toSlug(s.name) }))
+  return skus.filter(Boolean).map((s: { name: string }) => ({ slug: toSlug(s.name) }))
 }
 
 export default async function SolutionPage({ params }: { params: { slug: string } }) {
   // ✅ fix the typo here
   const all = (await getGreenAlternatives()) ?? []
-  const sku = all.find((s: any) => toSlug(s.name) === params.slug)
+  const sku = all.find((s: { name: string }) => toSlug(s.name) === params.slug)
   if (!sku) return notFound()
 
   const img = `/images/skus/${toSlug(sku.name)}.jpg`
-  const stableSlug = (sku as any).slug ?? params.slug ?? toSlug(sku.name)
+  const stableSlug = sku.slug ?? params.slug ?? toSlug(sku.name)
 
   return (
     <main className="min-h-screen bg-white flex flex-col">
@@ -36,7 +36,7 @@ export default async function SolutionPage({ params }: { params: { slug: string 
           <div className="absolute inset-0 rounded-lg bg-black/30 z-10 pointer-events-none" />
           <div className="absolute top-2 left-2 z-20">
             <FavouriteHeart
-              id={sku.id as any}
+              id={sku.id}
               slug={stableSlug}
               className="bg-black/40 ring-1 ring-white/70 hover:bg-black/50"
             />

@@ -1,17 +1,31 @@
+// src/lib/mongodb.ts
 import mongoose from 'mongoose'
 
 const MONGODB_URI = process.env.MONGODB_URI
-if (!MONGODB_URI) throw new Error('Missing MONGODB_URI')
+if (!MONGODB_URI) {
+  throw new Error('Missing MONGODB_URI')
+}
 
-let cached = (global as any).mongoose as { conn: typeof mongoose | null; promise: Promise<typeof mongoose> | null }
+type MongooseCache = {
+  conn: typeof mongoose | null
+  promise: Promise<typeof mongoose> | null
+}
 
-if (!cached) cached = (global as any).mongoose = { conn: null, promise: null }
+declare global {
+  // eslint-disable-next-line no-var
+  var mongooseCache: MongooseCache | undefined
+}
 
-export async function dbConnect() {
+const cached: MongooseCache = globalThis.mongooseCache ?? { conn: null, promise: null }
+
+export default async function dbConnect(): Promise<typeof mongoose> {
   if (cached.conn) return cached.conn
+
   if (!cached.promise) {
-    cached.promise = mongoose.connect(MONGODB_URI, { bufferCommands: false })
+    cached.promise = mongoose.connect(MONGODB_URI)
   }
+
   cached.conn = await cached.promise
+  globalThis.mongooseCache = cached
   return cached.conn
 }

@@ -66,7 +66,7 @@ function splitIntoTwoBalancedLines(
 }
 
 export function SKUCard(props: Partial<SKUCardProps>) {
-  const id = (props as any)?.id as number | undefined
+  const id = (props )?.id as number | undefined
   const name = typeof props.name === 'string' && props.name.trim() ? props.name : 'Untitled'
   const description = typeof props.description === 'string' ? props.description : ''
   const ecoScore = typeof props.ecoScore === 'number' ? props.ecoScore : undefined

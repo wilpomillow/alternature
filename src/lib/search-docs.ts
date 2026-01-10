@@ -11,12 +11,16 @@ export type SearchDoc = {
   text: string
 }
 
-function pickText(x: any) {
+const isRecord = (v: unknown): v is Record<string, unknown> =>
+  typeof v === 'object' && v !== null
+
+
+function pickText(x: unknown) {
   const bag: string[] = []
-  const push = (v?: any) => {
+  const push = (v?: unknown) => {
     if (!v) return
     if (Array.isArray(v)) v.forEach(push)
-    else if (typeof v === 'object') Object.values(v).forEach(push)
+    else if (isRecord(v)) Object.values(v).forEach(push)
     else bag.push(String(v))
   }
   push(x.name)
@@ -37,7 +41,7 @@ export function getSearchDocs(): SearchDoc[] {
   const seen = new Set<string>()
   const out: SearchDoc[] = []
 
-  for (const r of recommendations as any[]) {
+  for (const r of recommendations as unknown as Record<string, unknown>[]) {
     const slug = String(r.slug ?? r._meta?.slug ?? '').trim()
     if (!slug) continue
     if (seen.has(slug)) continue // ✅ drop duplicates at the source

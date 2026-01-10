@@ -14,13 +14,14 @@ export function faveKeyFrom(
   id?: number | string | null,
   slug?: string | null
 ): number | null {
-  if (typeof slug === 'string' && slug.trim()) return hash32(slug.trim().toLowerCase())
-  if (typeof id === 'number' && Number.isFinite(id)) return id
-  if (typeof id === 'string' && id.trim()) return hash32(id.trim())
-  return null
+  const s = (slug ?? '').trim()
+  if (!s) return null
+  const key = `${id ?? ''}:${s}`
+  return hash32(key)
 }
 
-export function faveKeyForSKU(sku: Partial<SKU> & { slug?: string }): number | null {
-  const slug = (sku.slug ?? (sku as any)?.name) as string | undefined
-  return faveKeyFrom((sku as any)?.id as any, slug)
+export function faveKeyFromSku(sku: SKU): number | null {
+  // Prefer stable slug; fall back to name
+  const slug = (sku.slug ?? sku.name ?? '').trim()
+  return faveKeyFrom(sku.id ?? null, slug || null)
 }
