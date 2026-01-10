@@ -1,4 +1,4 @@
-ForgotPasswordClient.tsx// src/app/(auth)/forgot-password/ForgotPasswordClient.tsx
+// src/app/(auth)/forgot-password/ForgotPasswordClient.tsx
 'use client'
 
 import { useState } from 'react'
