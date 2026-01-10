@@ -4,20 +4,22 @@ import mongoose from 'mongoose'
 const MONGODB_URI = process.env.MONGODB_URI
 
 if (!MONGODB_URI) {
-  throw new Error('Please define the MONGODB_URI environment variable')
+  throw new Error('Missing MONGODB_URI environment variable')
 }
 
-type MongooseCache = {
+type Cached = {
   conn: typeof mongoose | null
   promise: Promise<typeof mongoose> | null
 }
 
-// @ts-expect-error - global cache
-let cached: MongooseCache = global.mongoose
-if (!cached) {
-  // @ts-expect-error - init global cache
-  cached = global.mongoose = { conn: null, promise: null }
+// eslint-disable-next-line no-var
+declare global {
+  // eslint-disable-next-line no-var
+  var __mongoose: Cached | undefined
 }
+
+const cached: Cached = global.__mongoose ?? { conn: null, promise: null }
+global.__mongoose = cached
 
 export async function dbConnect() {
   if (cached.conn) return cached.conn

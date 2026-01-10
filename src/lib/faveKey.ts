@@ -25,8 +25,5 @@ export function faveKeyFromSku(sku: SKU): number | null {
   return faveKeyFrom(sku.id ?? null, slug || null)
 }
 
-/**
- * Backwards-compatible alias
- * (matches imports expecting `faveKeyForSKU`)
- */
+// Alias to match existing imports
 export const faveKeyForSKU = faveKeyFromSku
