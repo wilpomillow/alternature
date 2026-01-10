@@ -222,7 +222,7 @@ npm run format
 {
   "scripts": {
     "dev": "next dev --turbo",
-    "build": "next build && next export",
+    "build": "next build",
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
     "format": "prettier --write ."
