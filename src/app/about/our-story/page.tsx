@@ -9,8 +9,8 @@ export const dynamic = 'force-static'
 export const revalidate = 86400
 
 export const metadata: Metadata = {
-  title: 'Our Story — alternature',
-  description: 'Why we started alternature and how we help you swap to greener everyday products.',
+  title: "Our Story — alternature",
+  description: "Why we started alternature and how we help you swap to greener everyday products.",
 }
 
 export default function OurStoryPage() {

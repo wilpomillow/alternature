@@ -9,7 +9,7 @@ export const dynamic = 'force-static'
 export const revalidate = 86400
 
 export const metadata: Metadata = {
-  title: 'Our Purpose and Values — alternature',
+  title: "Our Purpose and Values — alternature",
   description: "alternature&apos;s purpose and how we operate to build a sustainable future.",
 }
 

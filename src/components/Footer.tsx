@@ -13,7 +13,7 @@ export default function Footer() {
           className="pointer-events-none absolute inset-0 bg-[url('/pexels-834934396-20899958.jpg')] bg-repeat [background-size:420px] opacity-10"
         />
         <h2 className="relative text-xl font-semibold mb-2 text-white">
-          <span className="text-white">LET'S GO </span>
+          <span className="text-white">LET&aposS GO </span>
           <span className="text-green-900 font-bold">GREEN</span>
           <span className="text-white"> TOGETHER</span>
         </h2>
