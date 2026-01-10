@@ -10,7 +10,7 @@ const toSlug = (s: string) =>
   (s || '').toLowerCase().trim().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '')
 
 export const dynamic = 'force-static'
-export const revalidate = 60 * 60 * 24 // revalidate daily
+export const revalidate = 86400
 
 export async function generateStaticParams() {
   const skus = (await getGreenAlternatives()) ?? []

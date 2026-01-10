@@ -10,7 +10,7 @@ import type { SKU } from "@/types"
 import FavouriteHeart from "@/components/FavouriteHeart"
 
 export const dynamic = "force-static"
-export const revalidate = 60 * 60 * 24
+export const revalidate = 86400
 
 type Params = { slug: string }
 
