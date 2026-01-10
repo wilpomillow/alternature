@@ -69,7 +69,7 @@ export default function SearchResultsClient({ docs }: Props) {
 
   const rawResults = useMemo(() => {
     if (!ready) return []
-    return debouncedValue ? (search(debouncedValue, 36) []) : []
+    return debouncedValue ? search(debouncedValue, 36) : []
   }, [ready, debouncedValue, search])
 
   const results = useMemo(() => {

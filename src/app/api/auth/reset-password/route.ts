@@ -42,6 +42,6 @@ export async function POST(req: Request) {
   // optional: auto-login after reset
   const jwt = await signSession({ uid: user._id.toString(), email: user.email })
   const res = NextResponse.json({ ok: true })
-  res.cookies.set(sessionCookie.name, jwt, { ...sessionCookie.options, maxAge: 60 * 60 * 24 * 30 })
+  res.cookies.set(sessionCookie.name, jwt, { ...sessionCookie.options, maxAge: 2592000 })
   return res
 }

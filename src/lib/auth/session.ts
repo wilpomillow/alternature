@@ -2,7 +2,7 @@ import { SignJWT, jwtVerify } from "jose"
 import { cookies } from "next/headers"
 
 const COOKIE_NAME = "alternature_session"
-const MAX_AGE_SECONDS = 60 * 60 * 24 * 14 // 14 days
+const MAX_AGE_SECONDS = 1209600 // 14 days
 
 function secretKey() {
   const secret = process.env.AUTH_SESSION_SECRET

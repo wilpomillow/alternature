@@ -24,7 +24,7 @@ export async function POST(req: Request) {
   const tokenHash = sha256(rawToken)
 
   user.resetTokenHash = tokenHash
-  user.resetTokenExpiresAt = new Date(Date.now() + 1000 * 60 * 60) // 1 hour
+  user.resetTokenExpiresAt = new Date(Date.now() + 3600000) // 1 hour
   await user.save()
 
   const appUrl = process.env.APP_URL || 'http://localhost:3000'
