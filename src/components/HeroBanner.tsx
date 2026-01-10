@@ -11,7 +11,7 @@ export default function HeroBanner() {
     <section className="relative w-full">
       <div className="relative h-48 md:h-64 lg:h-80 xl:h-96 overflow-hidden">
         <Image
-          src="/static/pexels-cottonbro-5858228.jpg"
+          src="https://images.pexels.com/photos/6690866/pexels-photo-6690866.jpeg?_gl=1*qyjhps*_ga*MTM1NTY4MTA5MS4xNzY4MDM2NjQ3*_ga_8JE65Q40S6*czE3NjgwMzY2NDckbzEkZzEkdDE3NjgwMzc2MDYkajU5JGwwJGgw"
           alt="Green lifestyle products backdrop"
           fill
           priority
