@@ -3,7 +3,15 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { Leaf, Mail, Loader2, CheckCircle2, ShieldCheck, ArrowLeft } from 'lucide-react'
-import Image from 'next/image'
+import Image from 'next/image'// src/app/(auth)/forgot-password/page.tsx
+import ForgotPasswordClient from './ForgotPasswordClient'
+
+export const dynamic = 'force-dynamic'
+
+export default function ForgotPasswordPage() {
+  return <ForgotPasswordClient />
+}
+
 
 export default function ForgotPasswordPage() {
   const [email, setEmail] = useState('')

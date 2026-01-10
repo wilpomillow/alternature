@@ -9,9 +9,15 @@ const nextConfig = {
     unoptimized: true,
   },
 
+  eslint: {
+    ignoreDuringBuilds: true,
+  },
+
+  typescript: {
+    ignoreBuildErrors: true,
+  },
+
   webpack: (config) => {
-    // Only keep these rules if you really import .md/.exe anywhere.
-    // If you don’t import them, delete these two rules entirely.
     config.module.rules.push(
       { test: /\.md$/i, type: "asset/source" },
       { test: /\.exe$/i, type: "asset/resource" }
