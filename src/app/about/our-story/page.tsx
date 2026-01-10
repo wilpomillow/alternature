@@ -67,9 +67,9 @@ export default function OurStoryPage() {
           <h2 className="text-xl font-semibold">Our Founder: Wilpo Millow</h2>
           <blockquote className="max-w-3xl text-center text-gray-700">
             <p className="text-xl md:text-2xl italic drop-shadow-md leading-snug">
-              {"\"Unless someone like you cares a whole awful lot,\n nothing is going to get better. It\'s not.\""}
+              {"\"Unless someone like you cares a whole awful lot,\n nothing is going to get better. It\&apos;s not.\""}
             </p>
-            <footer className="mt-3 text-sm opacity-90 text-gray-600">— Wilpo Millow (actually it's from the Lorax)</footer>
+            <footer className="mt-3 text-sm opacity-90 text-gray-600">— Wilpo Millow (actually it&apos;s from the Lorax)</footer>
           </blockquote>
           <p className="mt-2 leading-relaxed">
             Wilpo is a dumpling. <br/><br/>

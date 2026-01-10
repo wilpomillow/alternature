@@ -10,7 +10,7 @@ export const revalidate = 86400
 
 export const metadata: Metadata = {
   title: 'Our Purpose and Values — alternature',
-  description: "alternature's purpose and how we operate to build a sustainable future.",
+  description: "alternature&apos;s purpose and how we operate to build a sustainable future.",
 }
 
 export default function AboutPage() {
@@ -63,7 +63,7 @@ export default function AboutPage() {
             <br />
             At alternature, we believe the future of our planet will be shaped by the choices we make
             today—and technology is the bridge that can carry us there. In a world overflowing with
-            options, sustainable living too often feels complex, inconvenient, or out of reach. We’re
+            options, sustainable living too often feels complex, inconvenient, or out of reach. We&apos;re
             here to change that. By harnessing the power of data, design, and simple digital tools, we
             make greener choices not only visible, but irresistible—transforming everyday decisions into
             small acts of environmental progress.

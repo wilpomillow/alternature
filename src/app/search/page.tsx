@@ -3,7 +3,7 @@ import { getSearchDocs } from '@/lib/search-docs'
 import SearchResultsClient from '@/components/SearchResultsClient'
 import Footer from '@/components/Footer'
 
-export const dynamic = 'force-static'     // don't re-render server on ?q= changes
+export const dynamic = 'force-static'
 export const revalidate = 60
 
 export default function SearchPage() {

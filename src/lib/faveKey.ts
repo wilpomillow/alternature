@@ -21,7 +21,12 @@ export function faveKeyFrom(
 }
 
 export function faveKeyFromSku(sku: SKU): number | null {
-  // Prefer stable slug; fall back to name
   const slug = (sku.slug ?? sku.name ?? '').trim()
   return faveKeyFrom(sku.id ?? null, slug || null)
 }
+
+/**
+ * Backwards-compatible alias
+ * (matches imports expecting `faveKeyForSKU`)
+ */
+export const faveKeyForSKU = faveKeyFromSku

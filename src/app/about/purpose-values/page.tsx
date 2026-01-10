@@ -10,7 +10,7 @@ export const revalidate = 86400
 
 export const metadata: Metadata = {
   title: 'Our Purpose and Values — alternature',
-  description: "alternature's purpose and how we operate to build a sustainable future.",
+  description: "alternature&apos;s purpose and how we operate to build a sustainable future.",
 }
 
 export default function PurposeValuesPage() {
