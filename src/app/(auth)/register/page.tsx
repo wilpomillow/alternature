@@ -88,10 +88,10 @@ export default function RegisterPage() {
       }
 
       setTimeout(() => router.push(nextPath), 600)
-    } catch (err: any) {
-      setError(err?.message || 'Network error contacting /api/auth/register')
-    } finally {
-      setLoading(false)
+    } catch (err: unknown) {
+      const message =
+        err instanceof Error ? err.message : "Something went wrong. Please try again."
+      setError(message)
     }
   }
 
