@@ -6,19 +6,18 @@ import { Facebook, Instagram, Twitter, Youtube } from "lucide-react"
 export default function Footer() {
   return (
     <footer className="font-mohave text-center w-full">
-      {/* CTA Section with paper overlay */}
       <div className="relative w-full bg-green-600 pt-8 pb-16 px-4 -mb-px overflow-hidden">
         <div
           aria-hidden
           className="pointer-events-none absolute inset-0 bg-[url('/pexels-834934396-20899958.jpg')] bg-repeat [background-size:420px] opacity-10"
         />
         <h2 className="relative text-xl font-semibold mb-2 text-white">
-          <span className="text-white">LET&aposS GO </span>
+          <span className="text-white">LET&apos;S GO </span>
           <span className="text-green-900 font-bold">GREEN</span>
           <span className="text-white"> TOGETHER</span>
         </h2>
         <p className="relative text-sm text-white mb-4 max-w-md mx-auto">
-          Sign up to learn about eco-hacks, new products & offers.
+          Sign up to learn about eco-hacks, new products &amp; offers.
         </p>
         <div className="relative flex justify-center items-center gap-2 max-w-md mx-auto mb-0">
           <input
@@ -32,7 +31,6 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* Columns with background image behind */}
       <section className="relative -mt-px">
         <Image
           src="/pexels-834934396-20899958.jpg"
@@ -44,7 +42,6 @@ export default function Footer() {
         />
 
         <div className="relative max-w-7xl mx-auto px-4 pt-5 md:pt-3s pb-10">
-
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8 text-left text-sm text-gray-600 drop-shadow">
             <div>
               <h3 className="font-semibold mb-2">
@@ -97,7 +94,6 @@ export default function Footer() {
                 better for animals and better for the planet.
               </p>
 
-              {/* Social icons row */}
               <div className="mt-3 flex items-center justify-start gap-4">
                 <Link
                   href="https://facebook.com"
@@ -139,15 +135,12 @@ export default function Footer() {
                   <Youtube className="h-5 w-5 md:h-6 md:w-6 text-gray-500/60 hover:text-green-600/90" strokeWidth={1.25} />
                 </Link>
               </div>
-              <p className="mt-3">
-                {/* Add future address here with <br/> breaks for line splits */}
-              </p>
+              <p className="mt-3" />
             </div>
           </div>
         </div>
       </section>
 
-      {/* Final footer base with paper overlay */}
       <div className="relative w-full bg-gray-100 text-xs text-gray-700 py-4 px-3 text-center space-y-1 overflow-hidden">
         <div
           aria-hidden
